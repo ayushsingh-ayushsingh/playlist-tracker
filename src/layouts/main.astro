@@ -1,0 +1,51 @@
+---
+import "@/styles/global.css"
+---
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="Track your YouTube playlist progress - mark videos as completed and see your total watched time." />
+  <meta name="keywords" content="YouTube playlist tracker, video progress, watch time, playlist manager" />
+  <meta name="author" content="Your Name" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playlist-tracker.pages.dev/" />
+  <meta property="og:title" content="Track your YouTube playlist progress" />
+  <meta property="og:description" content="Monitor your watched videos and total time spent on any YouTube playlist." />
+  <meta property="og:image" content="https://playlist-tracker.pages.dev/image.webp" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="Track your playlist here" />
+  <meta name="twitter:url" content="https://playlist-tracker.pages.dev/" />
+  <meta name="twitter:title" content="Track your YouTube playlist progress" />
+  <meta name="twitter:description" content="Monitor your watched videos and total time spent on any YouTube playlist." />
+  <meta name="twitter:image" content="https://playlist-tracker.pages.dev/image.webp" />
+
+  <title>YouTube Playlist Tracker</title>
+</head>
+  <body>
+    <slot />
+  </body>
+
+  <script is:inline>
+    const getThemePreference = () => {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+        return localStorage.getItem('theme');
+      }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+    const isDark = getThemePreference() === 'dark';
+    document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
+    if (typeof localStorage !== 'undefined') {
+      const observer = new MutationObserver(() => {
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+  </script>
+</html>
